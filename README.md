@@ -1,0 +1,2 @@
+# ps5_desbloqueado_guia_educacional
+ps5_desbloqueado_guia_educacional
