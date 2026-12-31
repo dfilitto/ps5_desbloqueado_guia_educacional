@@ -30,9 +30,39 @@ Esses recursos são executados em tempo real para carregar funções adicionais 
 | **WebSrv (`websrv`)** | Hospeda um servidor web local dentro do console para acesso rápido a recursos e aplicativos. | *(Inserir link do `ps5-payload-dev/websrv`)* |
 | **PS5 Debug / klog** | Ferramentas voltadas para desenvolvedores e entusiastas que desejam depurar processos e ler logs do sistema. | *(Inserir link oficial)* |
 
+### ⚖️ Comparativo: `EchoStretch/kstuff-ng` vs. `Fenix46/kstuff-ng-14.xx`
+
+Ambos têm o objetivo de aplicar patches de kernel e habilitar suporte a FPKGs no PS5, mas atendem a perfis e estágios de desenvolvimento diferentes:
+
+| Característica | `EchoStretch/kstuff-ng` | `Fenix46/kstuff-ng-14.xx` (ElKerninoStuff) |
+| :--- | :--- | :--- |
+| **Repositório** | [EchoStretch/kstuff-ng](https://github.com/EchoStretch/kstuff-ng) | [Fenix46/kstuff-ng-14.xx](https://github.com/Fenix46/kstuff-ng-14.xx) |
+| **Foco Principal** | Repositório principal (estável/amplo) | Fork experimental focado na série 14.xx |
+| **Firmwares Suportados** | **1.00 – 13.60** (`kstuff.elf`) e **14.00 – 14.42** (`kstuff-14xx.elf`) | **14.00 – 14.42** (específico para esta faixa) |
+| **Versão de Referência** | v1.06 (com suporte unificado) | ElKerninoStuff 0.1.3 |
+| **Quando Usar** | Recomendado como primeira opção para maior estabilidade geral e padronização entre versões. | Indicado para testes em **14.42** caso a versão principal apresente instabilidade ou falhas específicas. |
+| **Verificação no Console** | Aguardar mensagem de confirmação no log/notificação de sucesso do patch. | Aguardar a mensagem `FPKG patch installed successfully` e evitar o uso do Modo de Repouso durante testes. |
+
 ---
 
-## 📦 2. Programas e Homebrews Instaláveis
+## 🔄 2. Ordem de Carregamento e Verificação (Firmware 14.42)
+
+No firmware **14.42**, a sequência de envio dos payloads influencia diretamente a estabilidade do sistema. Siga esta ordem recomendada:
+
+1. **Exploit de Entrada:** Execute o ponto de entrada configurado no console (ex.: WebKit, Y2JB ou BD-JB) para liberar a execução de código.
+2. **Carregador de Payloads (`elfldr`):** Garanta que o ELF Loader esteja ativo na rede local para receber os arquivos `.elf` enviados pelo computador.
+3. **Patch de Kernel / FPKG (`kstuff`):** Envie o payload compatível com o firmware **14.42** — **`kstuff-14xx.elf`** (`EchoStretch/kstuff-ng` v1.06) **ou** a build experimental **`ElKerninoStuff 0.1.3`** (`Fenix46/kstuff-ng-14.xx`).
+   > *Nota:* Envie **apenas um** dos dois; não carregue ambas as versões na mesma sessão.
+4. **Pacote de Utilidades (`etaHEN` ou `ftpsrv` / `websrv`):** Após a confirmação do patch de kernel, carregue o `etaHEN` (se desejar Toolbox, FTP e recursos integrados) ou os servidores individuais conforme a necessidade.
+
+### ✅ Como verificar se o patch funcionou
+
+* **Confirmação na tela / log:** Aguarde a notificação ou a mensagem de log **`FPKG patch installed successfully`**, indicando que o patch foi aplicado corretamente no kernel.
+* **Cuidado com o Modo de Repouso:** Durante os testes no firmware **14.42** (especialmente ao usar a build experimental `ElKerninoStuff`), evite colocar o console em Modo de Repouso para prevenir travamentos ou *kernel panic*. Caso precise desligar, faça o desligamento completo.
+
+---
+
+## 📦 3. Programas e Homebrews Instaláveis
 
 Aplicativos que podem ser instalados diretamente no console para gerenciamento, utilidades e emulação:
 
@@ -45,7 +75,7 @@ Aplicativos que podem ser instalados diretamente no console para gerenciamento, 
 
 ---
 
-## 🧭 3. Boas Práticas ao Documentar Recursos
+## 🧭 4. Boas Práticas ao Documentar Recursos
 
 Para manter este guia confiável e organizado:
 
