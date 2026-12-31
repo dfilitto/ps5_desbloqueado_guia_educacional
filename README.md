@@ -1,90 +1,60 @@
-# PS5 Desbloqueado — Guia Educacional
+# Guia Educacional PS5 (`ps5_desbloqueado_guiaeducacional`)
 
-> **Aviso Legal e Finalidade Educacional**  
-> Este repositório tem caráter **exclusivamente informativo e educacional**, voltado para o estudo da arquitetura, segurança, homebrew e preservação de software no PlayStation 5.  
-> **Nenhum arquivo binário, payload, ROM, firmware ou ferramenta de terceiros é hospedado aqui.** Todo o conteúdo limita-se à documentação, explicação técnica e links para os projetos oficiais mantidos pelos seus respectivos desenvolvedores.
+> **Aviso Legal e Educacional:** Este repositório tem caráter **estritamente informativo e educacional**. Nenhum arquivo binário, ELF, firmware ou material protegido por direitos autorais é hospedado aqui. O objetivo é documentar ferramentas, conceitos de homebrew e boas práticas de segurança para estudo e preservação de hardware.
 
 ---
 
-## Sobre este Projeto
+## 📋 Pré-requisitos e Cuidados Iniciais
 
-O objetivo deste guia é organizar e explicar de forma clara como funciona o ecossistema de homebrew do PlayStation 5, reunindo:
-* O papel de cada ferramenta e payload.
-* A compatibilidade por versão de firmware (com foco na versão **14.42**).
-* A ordem lógica de execução e boas práticas.
-* Links diretos para as fontes oficiais no GitHub e comunidades responsáveis.
+Antes de testar qualquer recurso ou payload, recomenda-se:
 
----
-
-## Pré-requisitos e Conceitos Básicos
-
-Antes de acompanhar qualquer material técnico, é importante entender alguns termos comuns da cena:
-
-* **Firmware:** A versão do sistema operacional do console. As ferramentas dependem estritamente da compatibilidade com a versão instalada.
-* **Entry Point (Vetor de Entrada):** O método utilizado para iniciar o ambiente de execução (ex.: WebKit, Y2JB, BD-JB).
-* **ELF / Payload:** Pequenos programas compilados que são carregados na memória do console após o vetor de entrada para habilitar funcionalidades de homebrew.
-* **kstuff:** Payload responsável por patches essenciais em nível de kernel para compatibilidade e execução de aplicativos/pacotes em ambiente de pesquisa.
+* **Bloqueio de atualizações:** Configurar DNS apropriado (ex.: DNS do Al Azif ou similar) e desativar downloads automáticos no console para evitar atualização acidental de firmware.
+* **Verificação de compatibilidade:** Conferir sempre se a versão do payload/homebrew é compatível com o firmware do seu console (**14.42**) antes da execução.
+* **Rede local (LAN/Wi-Fi):** Manter o PS5 e o computador na mesma rede para envio de arquivos, payloads (`.elf`) e acesso via FTP.
+* **Backup:** Fazer cópia de segurança dos saves e configurações importantes antes de realizar alterações.
 
 ---
 
-## Guia de Referência — Firmware 14.42
+## ⚙️ 1. Payloads e Ferramentas de Sistema (ELFs)
 
-Para a versão **14.42**, o fluxo costuma seguir a separação entre **Vetor de Entrada** e **Payloads de Execução**.
+Esses recursos são executados em tempo real para carregar funções adicionais e permitir a comunicação com o console:
 
-### 1. Vetor de Entrada (Entry Point)
-É o ponto de partida para carregar os arquivos na memória:
-* **WebKit / Y2JB / BD-JB:** Métodos utilizados dependendo da disponibilidade de acesso ao navegador, aplicativos ou disco Blu-ray.
-
-### 2. Ferramentas e Payloads Principais
-Abaixo está o papel de cada componente utilizado no ambiente:
-
-| Ferramenta / Payload | Função Principal | Observações |
+| Ferramenta / Payload | Função Principal | Repositório Oficial (GitHub) |
 | :--- | :--- | :--- |
-| **EchoStretch / kstuff-ng** | Repositório principal de patches (`kstuff-14xx.elf` para 14.00–14.42). | Versão consolidada para a faixa 14.xx. |
-| **Fenix46 / kstuff-ng-14.xx** | Versão experimental focada em 14.00–14.42 (ex.: ElKerninoStuff). | Acompanhar issues/releases para estabilidade. |
-| **Autoloader / ELF Loader** | Auxilia no carregamento automático ou manual de arquivos `.elf`. | Facilita a organização da ordem de execução. |
-| **Ferramenta X (Placeholder)** | *(Descreva a função específica aqui)* | *(Ex.: Compatível com 14.42)* |
-
-### 3. Ordem Recomendada de Carregamento
-1. Iniciar o **Vetor de Entrada** compatível com a versão 14.42.
-2. Carregar o **ELF Loader / Autoloader**.
-3. Enviar o payload principal de ambiente (**kstuff-14xx**).
-4. Verificar no log ou notificação na tela a confirmação de carregamento antes de abrir qualquer homebrew.
+| **`kstuff-ng` (EchoStretch)** | Repositório principal de patches de kernel/FPKG (`kstuff.elf` para 1.00–13.60 e `kstuff-14xx.elf` para 14.00–14.42 na v1.06). | [EchoStretch/kstuff-ng](https://github.com/EchoStretch/kstuff-ng) |
+| **`kstuff-ng-14.xx` (Fenix46 / ElKerninoStuff)** | Versão experimental focada especificamente nos firmwares **14.00–14.42** (ex.: ElKerninoStuff 0.1.3). | [Fenix46/kstuff-ng-14.xx](https://github.com/Fenix46/kstuff-ng-14.xx) |
+| **ELF Loader (`elfldr`)** | Permite carregar e executar outros payloads (`.elf`) enviados pela rede. | *(Inserir link do `ps5-payload-dev/elfldr`)* |
+| **Autoloader** | Automatiza o carregamento sequencial de payloads escolhidos pelo usuário ao iniciar o desbloqueio. | *(Inserir link oficial do Autoloader escolhido)* |
+| **etaHEN** | Conjunto "tudo-em-um" (All-in-One) que reúne servidor FTP, Toolbox, suporte a cheats, depuração e outras utilidades. | [LightningMods/etaHEN](https://github.com/LightningMods/etaHEN) |
+| **FTPSRV / Servidor FTP** | Libera acesso aos diretórios do sistema do PS5 para transferir arquivos entre PC e console. | *(Inserir link do `ps5-payload-dev/ftpsrv`)* |
+| **WebSrv (`websrv`)** | Hospeda um servidor web local dentro do console para acesso rápido a recursos e aplicativos. | *(Inserir link do `ps5-payload-dev/websrv`)* |
+| **PS5 Debug / klog** | Ferramentas voltadas para desenvolvedores e entusiastas que desejam depurar processos e ler logs do sistema. | *(Inserir link oficial)* |
 
 ---
 
-## Links Oficiais e Fontes de Pesquisa
+## 📦 2. Programas e Homebrews Instaláveis
 
-Sempre busque os arquivos diretamente nos repositórios originais para garantir integridade, atualizações e créditos aos criadores:
+Aplicativos que podem ser instalados diretamente no console para gerenciamento, utilidades e emulação:
 
-* **kstuff-ng (EchoStretch):** `https://github.com/EchoStretch/kstuff-ng`
-* **kstuff-ng-14.xx (Fenix46):** `https://github.com/Fenix46/kstuff-ng-14.xx`
-* **Outros projetos e comunidades:** *(Adicione aqui os links oficiais de ShadowMod, NexGen, El Niño, WebKit, etc.)*
-
----
-
-## Boas Práticas e Cuidados
-
-* **Evite o Modo de Repouso (Rest Mode)** durante testes com payloads experimentais na 14.42, pois isso pode causar instabilidade ou kernel panic.
-* **Desative atualizações automáticas** no console se o objetivo for manter a versão atual para estudo.
-* **Verifique a procedência:** Nunca execute arquivos `.elf` ou pacotes de fontes desconhecidas. Dê preferência sempre às *releases* oficiais no GitHub.
-* **Limpeza de ambiente:** Caso precise remover caches antigos de WebKit, limpe os cookies/cache do navegador ou remova os arquivos temporários nas pastas correspondentes via FTP.
+* **Itemzflow:** Gerenciador de jogos, aplicativos e backups, além de oferecer atalhos para recursos do sistema. — [LightningMods/Itemzflow](https://github.com/LightningMods/Itemzflow)
+* **PS5-Xplorer:** Gerenciador de arquivos direto no console (copiar, mover, renomear e excluir arquivos via controle). — *(Inserir link oficial do desenvolvedor Lapy)*
+* **etaHEN Toolbox:** Menu integrado às configurações do console para ativar/desativar recursos do etaHEN, cheats e monitoramento. — [LightningMods/etaHEN](https://github.com/LightningMods/etaHEN)
+* **RetroArch (PS5 Port):** Plataforma de emulação multi-sistema (suporte depende da versão/build disponível para o seu firmware). — *(Inserir link da build/fork utilizada)*
+* **PS5-Upload / Ferramentas de Envio Remoto:** Utilitários para computador (Windows/Linux/Mac) que facilitam o envio de pacotes e payloads pela rede local (ex.: DirectPackageInstaller, NetCat GUI). — *(Inserir link oficial)*
+* **Gerenciadores de Cheats / Plugins:** Ferramentas para carregar patches de 60fps ou trapaças offline em jogos compatíveis. — *(Inserir link oficial)*
 
 ---
 
-## Como Contribuir
+## 🧭 3. Boas Práticas ao Documentar Recursos
 
-Encontrou alguma documentação desatualizada ou quer sugerir uma explicação melhor para alguma ferramenta?
-1. Faça um **Fork** deste repositório.
-2. Crie uma branch para sua melhoria (`git checkout -b docs/melhoria`).
-3. Envie um **Pull Request** descrevendo a alteração.
+Para manter este guia confiável e organizado:
 
-*(Nota: Pull Requests contendo arquivos binários ou links para conteúdo protegido por direitos autorais serão recusados.)*
+1. **Sempre atribua os créditos:** Indique o autor e o link do repositório oficial no GitHub de cada ELF ou homebrew.
+2. **Informe a versão do firmware:** Nem todo ELF funciona em todas as versões — mantenha uma coluna ou tag de compatibilidade.
+3. **Compare versões:** Quando houver atualização de um payload (ex.: nova release do `kstuff-ng` ou `etaHEN`), registre o que mudou e se há correções de estabilidade.
 
 ---
 
-## Licença e Créditos
+## 📄 Licença e Contribuições
 
-* A documentação escrita neste repositório está disponível apenas para fins de estudo.
-* Todos os créditos das ferramentas, exploits e payloads citados pertencem aos seus respectivos autores e desenvolvedores.
-* 
+Contribuições com correções de documentação, organização e novos links oficiais são bem-vindas via *Pull Request*. Este projeto é apenas um guia de referência e não se responsabiliza pelo uso indevido das ferramentas listadas.
